@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 
 type VideoItemProps = {
   src: string;
@@ -9,9 +10,12 @@ type VideoItemProps = {
 };
 
 export const VideoItem = ({ src, title, videoId, views }: VideoItemProps) => {
+  const searchParams = useSearchParams();
+  const searchTerm = searchParams.get('q') || 'lofi hip hop';
+
   return (
     <Link
-      href={videoId}
+      href={`/${videoId}?q=${encodeURIComponent(searchTerm)}`}
       className="group transition-all drop-shadow-lg hover:drop-shadow-amber-900 bg-slate-800 rounded-3xl overflow-hidden"
     >
       <div className="w-full aspect-video">

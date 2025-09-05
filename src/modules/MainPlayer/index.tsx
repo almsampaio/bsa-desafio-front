@@ -7,6 +7,7 @@ import { VideoItem } from '@/components/common/VideoItem/VideoItem';
 import { Header } from '@/components/layout/Header';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { useQuery } from '@tanstack/react-query';
+import { useSearchParams } from 'next/navigation';
 import React from 'react';
 
 type MainPlayerProps = {
@@ -14,10 +15,13 @@ type MainPlayerProps = {
 };
 
 export const MainPlayer = ({ params }: MainPlayerProps) => {
+  const searchParams = useSearchParams();
+  const searchTerm = searchParams.get('q') || 'lofi hip hop';
+
   const { videoId } = React.use(params);
   const { data, isLoading, error } = useQuery({
-    queryKey: ['list-videos'],
-    queryFn: () => fetchYouTubeVideos('lofi hip hop'),
+    queryKey: ['list-videos', searchTerm],
+    queryFn: () => fetchYouTubeVideos(searchTerm),
   });
 
   const items = data?.items || [];

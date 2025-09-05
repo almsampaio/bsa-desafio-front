@@ -1,6 +1,6 @@
-import InputWithButton from '@/components/common/InputWithButton/InputWithButton';
+import SearchInput from '@/components/SearchBar';
 import { Button } from '@/components/ui/button';
-import { MenuIcon, SearchIcon } from 'lucide-react';
+import { MenuIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -24,10 +24,7 @@ export const Header = () => {
         </Link>
       </div>
 
-      <InputWithButton
-        placeholder="Pesquisar"
-        buttonContent={<SearchIcon className="size-5" />}
-      />
+      <SearchInput />
     </header>
   );
 };
