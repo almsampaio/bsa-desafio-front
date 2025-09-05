@@ -15,3 +15,9 @@ export async function fetchYouTubeVideosStats(ids: string[]) {
   if (!res.ok) throw new Error('Erro ao buscar estatística dos videos');
   return res.json();
 }
+
+export async function fetchYouTubePopularVideos() {
+  const response = await fetch('/api/youtube/popular');
+  if (!response.ok) throw new Error('Erro ao buscar vídeos populares');
+  return response.json();
+}

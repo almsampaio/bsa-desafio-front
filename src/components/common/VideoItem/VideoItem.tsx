@@ -11,11 +11,13 @@ type VideoItemProps = {
 
 export const VideoItem = ({ src, title, videoId, views }: VideoItemProps) => {
   const searchParams = useSearchParams();
-  const searchTerm = searchParams.get('q') || 'lofi hip hop';
-
+  const searchTerm = searchParams.get('q') || '';
+  const href = searchTerm
+    ? `/${videoId}?q=${encodeURIComponent(searchTerm)}`
+    : `/${videoId}`;
   return (
     <Link
-      href={`/${videoId}?q=${encodeURIComponent(searchTerm)}`}
+      href={href}
       className="group transition-all drop-shadow-lg hover:drop-shadow-amber-900 bg-slate-800 rounded-3xl overflow-hidden"
     >
       <div className="w-full aspect-video">

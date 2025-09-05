@@ -28,11 +28,11 @@ export const Favorites = () => {
 
       <main className="w-full h-full overflow-auto p-8">
         <div className="h-full overflow-auto scrollable-element">
-          <div className="h-fit w-full grid grid-cols-3 gap-4 pr-4">
+          <div className="h-fit w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pr-4">
             {data.items?.map((item: any) => (
               <VideoItem
                 videoId={item.id}
-                key={item.id.videoId}
+                key={item.id}
                 src={item.snippet.thumbnails.high.url}
                 views={item.statistics.viewCount}
                 title={item.snippet.title}

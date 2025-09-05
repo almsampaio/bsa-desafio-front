@@ -38,7 +38,9 @@ export const MainVideo = ({ videoId }: MainVideoProps) => {
 
       <div className="flex justify-between py-4">
         <div className="flex flex-col gap">
-          <h2 className="text-2xl font-bold">{video.snippet.title}</h2>
+          <h1 className="text-lg md:text-2xl font-bold">
+            {video.snippet.title}
+          </h1>
           <p className="text-zinc-400">
             {parseInt(video.statistics.viewCount).toLocaleString('pt-BR')}{' '}
             visualizações

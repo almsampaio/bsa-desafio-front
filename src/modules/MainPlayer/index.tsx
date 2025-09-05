@@ -1,7 +1,10 @@
 'use client';
 
-import { fetchYouTubeVideos, fetchYouTubeVideosStats } from '@/api/youtube';
-import { Autoplay } from '@/components/common/Autoplay';
+import {
+  fetchYouTubePopularVideos,
+  fetchYouTubeVideos,
+  fetchYouTubeVideosStats,
+} from '@/api/youtube';
 import { MainVideo } from '@/components/common/MainVideo/MainVideo';
 import { VideoItem } from '@/components/common/VideoItem/VideoItem';
 import { Header } from '@/components/layout/Header';
@@ -16,12 +19,13 @@ type MainPlayerProps = {
 
 export const MainPlayer = ({ params }: MainPlayerProps) => {
   const searchParams = useSearchParams();
-  const searchTerm = searchParams.get('q') || 'lofi hip hop';
+  const searchTerm = searchParams.get('q') || '';
 
   const { videoId } = React.use(params);
   const { data, isLoading, error } = useQuery({
     queryKey: ['list-videos', searchTerm],
-    queryFn: () => fetchYouTubeVideos(searchTerm),
+    queryFn: () =>
+      searchTerm ? fetchYouTubeVideos(searchTerm) : fetchYouTubePopularVideos(),
   });
 
   const items = data?.items || [];
@@ -53,18 +57,16 @@ export const MainPlayer = ({ params }: MainPlayerProps) => {
 
       <Sidebar />
 
-      <main className="w-full h-full overflow-auto p-8">
+      <main className="w-full h-full overflow-auto p-4 md:p-8">
         <div className="h-full overflow-auto scrollable-element">
-          <div className="h-fit w-full grid grid-cols-[70%_30%]">
+          <div className="h-fit w-full grid md:grid-cols-[70%_30%]">
             <MainVideo videoId={videoId} />
 
-            <div className="flex flex-col px-4 gap-8">
-              <Autoplay />
-
+            <div className="flex flex-col px-4 gap-8 mr-4 md:mr-0">
               {videos?.map((item: any) => (
                 <VideoItem
-                  videoId={item.id.videoId}
-                  key={item.id.videoId}
+                  videoId={searchTerm ? item.id.videoId : item.id}
+                  key={searchTerm ? item.id.videoId : item.id}
                   src={item.snippet.thumbnails.high.url}
                   views={statsMap[item.id.videoId]?.viewCount}
                   title={item.snippet.title}

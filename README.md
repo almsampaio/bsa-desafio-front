@@ -6,6 +6,20 @@
 
 ## 🚀 Como iniciar o projeto
 
+Certifique-se de ter instalado:
+
+- **Node.js** (versão LTS)
+- **npm**
+
+Para rodar o projeto localmente, é necessário preencher a variável de ambiente "YOUTUBE_API_KEY" com uma chave válida!
+
+E rode
+
+```bash
+npm install
+npm run dev
+```
+
 ---
 
 ## ✅ Requisitos Obrigatórios
@@ -13,8 +27,8 @@
 - [x] Listagem dos vídeos
 - [x] Player de vídeo principal
 - [x] Sistema de favoritos
-- [ ] Barra de busca
-- [ ] Design responsivo
+- [x] Barra de busca
+- [x] Design responsivo
 
 ---
 
