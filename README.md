@@ -10,18 +10,18 @@
 
 ## ✅ Requisitos Obrigatórios
 
-- [ ] Lista de vídeos com integração de iframes
-- [ ] Player de vídeo principal
-- [ ] Sistema de favoritos (com persistência em `localStorage` ou mock de backend)
+- [x] Listagem dos vídeos
+- [x] Player de vídeo principal
+- [ ] Sistema de favoritos
 - [ ] Barra de busca
-- [ ] Design responsivo (mobile e desktop)
+- [ ] Design responsivo
 
 ---
 
 ## ⭐ Requisitos Extras (Diferenciais)
 
-- [ ] Testes unitários ou de integração (Jest, React Testing Library, etc.)
-- [ ] Animações ou transições para melhorar a UX
+- [ ] Testes unitários ou de integração
+- [ ] Animações ou transições
 - [ ] Boas práticas de acessibilidade (ARIA, semântica HTML)
 - [ ] Implementação de autoplay para o próximo vídeo da lista
 

@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Image from 'next/image';
 import backgroundImg from '@/assets/mesh-gradient.webp';
+import { GlobalProvider } from '@/contexts/GlobalProvider';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -38,7 +39,7 @@ export default function RootLayout({
         />
         <div className="container mx-auto h-screen p-4 md:p-8">
           <div className="bg-zinc-950/65 backdrop-blur-3xl w-full h-full rounded-3xl">
-            {children}
+            <GlobalProvider>{children}</GlobalProvider>
           </div>
         </div>
       </body>

@@ -26,7 +26,7 @@ export const Header = () => {
 
       <InputWithButton
         placeholder="Pesquisar"
-        buttonContent={<SearchIcon className="size-6" />}
+        buttonContent={<SearchIcon className="size-5" />}
       />
     </header>
   );

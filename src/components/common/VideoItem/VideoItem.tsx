@@ -1,17 +1,35 @@
-export const VideoItem = () => {
+import Image from 'next/image';
+import Link from 'next/link';
+
+type VideoItemProps = {
+  src: string;
+  title: string;
+  videoId: string;
+  views: string;
+};
+
+export const VideoItem = ({ src, title, videoId, views }: VideoItemProps) => {
   return (
-    <div>
+    <Link
+      href={videoId}
+      className="group transition-all drop-shadow-lg hover:drop-shadow-amber-900 bg-slate-800 rounded-3xl overflow-hidden"
+    >
       <div className="w-full aspect-video">
-        <iframe
-          id="existing-iframe-example"
-          className="w-full h-full rounded-lg"
-          src="https://www.youtube.com/embed/M7lc1UVf-VE?enablejsapi=1"
-        ></iframe>
+        <div className="relative w-full h-full overflow-hidden">
+          <Image
+            src={src}
+            alt={title}
+            className="group-hover:scale-105 transition-all duration-300 object-cover"
+            fill
+          />
+        </div>
       </div>
-      <div className="py-2">
-        <h3 className="font-medium">Título do vídeo</h3>
-        <p className="text-sm text-zinc-400">100,000 visualizações</p>
+      <div className="flex flex-col gap-2 p-4">
+        <h3 className="font-medium">{title}</h3>
+        <p className="text-sm text-zinc-400">
+          {parseInt(views).toLocaleString('pt-BR')} visualizações
+        </p>
       </div>
-    </div>
+    </Link>
   );
 };
