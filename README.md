@@ -12,7 +12,7 @@
 
 - [x] Listagem dos vídeos
 - [x] Player de vídeo principal
-- [ ] Sistema de favoritos
+- [x] Sistema de favoritos
 - [ ] Barra de busca
 - [ ] Design responsivo
 

@@ -1,8 +1,9 @@
 import { fetchYouTubeVideoDetails } from '@/api/youtube';
 import { Button } from '@/components/ui/button';
+import { useFavorites } from '@/hooks/useFavorites';
+import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { HeartIcon } from 'lucide-react';
-import { notFound } from 'next/navigation';
 import React from 'react';
 
 type MainVideoProps = {
@@ -13,13 +14,16 @@ export const MainVideo = ({ videoId }: MainVideoProps) => {
   const { data, isLoading, error } = useQuery({
     queryKey: ['youtube-video', videoId],
     queryFn: () => fetchYouTubeVideoDetails(videoId),
+    enabled: !!videoId,
   });
+
+  const { toggleFavorite, isFavorite } = useFavorites();
 
   if (isLoading) return <p>Carregando...</p>;
   if (error instanceof Error) return <p>Erro: {error.message}</p>;
 
   const video = data.items?.[0];
-  if (!video) return notFound();
+  if (videoId === undefined || !video) return <p>Carregando...</p>;
 
   return (
     <div className="flex flex-col w-full pr-4">
@@ -41,8 +45,13 @@ export const MainVideo = ({ videoId }: MainVideoProps) => {
           </p>
         </div>
 
-        <Button className="h-10 w-10">
-          <HeartIcon className="size-6" />
+        <Button onClick={() => toggleFavorite(videoId)} className="h-10 w-10">
+          <HeartIcon
+            className={cn(
+              'size-6 transition-all',
+              isFavorite(videoId) ? 'fill-white text-white' : '',
+            )}
+          />
         </Button>
       </div>
     </div>

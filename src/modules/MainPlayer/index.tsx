@@ -7,7 +7,6 @@ import { VideoItem } from '@/components/common/VideoItem/VideoItem';
 import { Header } from '@/components/layout/Header';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { useQuery } from '@tanstack/react-query';
-import { notFound } from 'next/navigation';
 import React from 'react';
 
 type MainPlayerProps = {
@@ -30,7 +29,7 @@ export const MainPlayer = ({ params }: MainPlayerProps) => {
     enabled: ids.length > 0,
   });
 
-  if (!videoId) return notFound();
+  if (videoId === undefined) return <p>Carregando...</p>;
 
   if (isLoading) return <p>Carregando...</p>;
   if (error instanceof Error) return <p>Erro: {error.message}</p>;
