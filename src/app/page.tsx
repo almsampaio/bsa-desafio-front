@@ -1,1 +1,10 @@
-export { Home as default } from '@/modules/Home';
+import { Home } from '@/modules/Home';
+import { Suspense } from 'react';
+
+export default function HomePage() {
+  return (
+    <Suspense>
+      <Home />
+    </Suspense>
+  );
+}

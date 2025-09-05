@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -15,6 +17,7 @@ export const VideoItem = ({ src, title, videoId, views }: VideoItemProps) => {
   const href = searchTerm
     ? `/${videoId}?q=${encodeURIComponent(searchTerm)}`
     : `/${videoId}`;
+
   return (
     <Link
       href={href}
