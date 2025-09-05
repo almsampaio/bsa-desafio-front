@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import Image from 'next/image';
+import backgroundImg from '@/assets/mesh-gradient.webp';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -27,7 +29,18 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <Image
+          src={backgroundImg}
+          alt=""
+          className="fixed h-full -z-10"
+          objectFit="cover"
+          placeholder="blur"
+        />
+        <div className="container mx-auto h-screen p-4 md:p-8">
+          <div className="bg-zinc-950/65 backdrop-blur-3xl w-full h-full rounded-3xl">
+            {children}
+          </div>
+        </div>
       </body>
     </html>
   );
