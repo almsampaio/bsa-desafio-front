@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Desafio Técnico - Desenvolvedor Frontend
 
-## Getting Started
+<p align="center">
+  <img src="./public/bsatech_logo.jpeg" alt="BSA Tech" />
+</p>
 
-First, run the development server:
+## 🚀 Como iniciar o projeto
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✅ Requisitos Obrigatórios
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- [ ] Lista de vídeos com integração de iframes
+- [ ] Player de vídeo principal
+- [ ] Sistema de favoritos (com persistência em `localStorage` ou mock de backend)
+- [ ] Barra de busca
+- [ ] Design responsivo (mobile e desktop)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## ⭐ Requisitos Extras (Diferenciais)
 
-To learn more about Next.js, take a look at the following resources:
+- [ ] Testes unitários ou de integração (Jest, React Testing Library, etc.)
+- [ ] Animações ou transições para melhorar a UX
+- [ ] Boas práticas de acessibilidade (ARIA, semântica HTML)
+- [ ] Implementação de autoplay para o próximo vídeo da lista
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
